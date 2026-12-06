@@ -11,7 +11,8 @@ class EmailDetailsMapper:
     def to_entity(self, request: EmailDetailsRequest) -> EmailDetails:
         return EmailDetails(
             primary_email=normalize_email(request.primaryEmail),
-            secondary_email=normalize_email(request.secondaryEmail)
+            secondary_email=normalize_email(request.secondaryEmail),
+            backup_email=normalize_email(request.backupEmail)
         )
 
     def update_entity(
@@ -21,6 +22,7 @@ class EmailDetailsMapper:
     ) -> EmailDetails:
         entity.primary_email = normalize_email(request.primaryEmail)
         entity.secondary_email = normalize_email(request.secondaryEmail)
+        entity.backup_email = normalize_email(request.backupEmail)
         return entity
 
     def to_response(self, entity: EmailDetails | None) -> EmailDetailsResponse | None:
@@ -29,5 +31,6 @@ class EmailDetailsMapper:
 
         return EmailDetailsResponse(
             primaryEmail=entity.primary_email,
-            secondaryEmail=entity.secondary_email
+            secondaryEmail=entity.secondary_email,
+            backupEmail=entity.backup_email
         )
