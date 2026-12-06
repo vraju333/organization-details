@@ -1,9 +1,21 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
+import re
+
+
+def validate_email(value: str) -> str:
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value.strip()):
+        raise ValueError("Invalid email format")
+    return value
 
 
 class EmailDetailsRequest(BaseModel):
     primaryEmail: str
     secondaryEmail: str | None = None
+
+    @field_validator("primaryEmail")
+    @classmethod
+    def validate_primary(cls, value: str) -> str:
+        return validate_email(value)
 
 
 class EmailDetailsResponse(BaseModel):
