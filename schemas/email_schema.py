@@ -18,7 +18,7 @@ class EmailDetailsRequest(BaseModel):
     @classmethod
     def validate_primary(cls, value: str) -> str:
         validated = validate_email(value)
-        if validated.strip().lower().rsplit("@", 1)[1] in {"blocked.example"}:
+        if validated.strip().lower().rsplit("@", 1)[1] in {"blocked.example","restricted.example"}:
             raise ValueError("Blocked primary email domain")
         return validated
 
