@@ -2,12 +2,16 @@ from models.email_details import EmailDetails
 from schemas.email_schema import EmailDetailsRequest, EmailDetailsResponse
 
 
+def normalize_email(value: str | None) -> str | None:
+    return None if value is None else value.strip().lower()
+
+
 class EmailDetailsMapper:
 
     def to_entity(self, request: EmailDetailsRequest) -> EmailDetails:
         return EmailDetails(
-            primary_email=request.primaryEmail,
-            secondary_email=request.secondaryEmail
+            primary_email=normalize_email(request.primaryEmail),
+            secondary_email=normalize_email(request.secondaryEmail)
         )
 
     def update_entity(
@@ -15,8 +19,8 @@ class EmailDetailsMapper:
         entity: EmailDetails,
         request: EmailDetailsRequest
     ) -> EmailDetails:
-        entity.primary_email = request.primaryEmail
-        entity.secondary_email = request.secondaryEmail
+        entity.primary_email = normalize_email(request.primaryEmail)
+        entity.secondary_email = normalize_email(request.secondaryEmail)
         return entity
 
     def to_response(self, entity: EmailDetails | None) -> EmailDetailsResponse | None:
