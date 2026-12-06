@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict, field_validator
 import re
-
+from email_config import BLOCKED_PRIMARY_EMAIL_DOMAINS
 
 def validate_email(value: str) -> str:
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value.strip()):
@@ -18,8 +18,13 @@ class EmailDetailsRequest(BaseModel):
     @classmethod
     def validate_primary(cls, value: str) -> str:
         validated = validate_email(value)
-        if validated.strip().lower().rsplit("@", 1)[1] in {"blocked.example","restricted.example"}:
+
+        if (
+                validated.strip().lower().rsplit("@", 1)[1]
+                in BLOCKED_PRIMARY_EMAIL_DOMAINS
+        ):
             raise ValueError("Blocked primary email domain")
+
         return validated
 
     @field_validator("secondaryEmail", "backupEmail")
