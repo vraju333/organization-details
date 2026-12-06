@@ -32,6 +32,7 @@ class PersonService:
         if organization is None:
             raise HTTPException(status_code=404, detail="Organization not found")
 
+        self._check_primary_email(db, request.emailDetails.primaryEmail)
         person = self.person_mapper.to_entity(request)
         organization.persons.append(person)
         db.commit()
@@ -53,6 +54,7 @@ class PersonService:
             person_id
         )
 
+        self._check_primary_email(db, request.emailDetails.primaryEmail, person_id)
         self.person_mapper.update_entity(person, request)
         saved = self.person_repository.save(db, person)
         return self.person_mapper.to_response(saved)
@@ -83,6 +85,7 @@ class PersonService:
             person_id
         )
 
+        self._check_primary_email(db, request.primaryEmail, person_id)
         if person.email_details is None:
             person.email_details = EmailDetails()
 
@@ -109,6 +112,10 @@ class PersonService:
         self.address_mapper.update_entity(person.address, request)
         saved = self.person_repository.save(db, person)
         return self.person_mapper.to_response(saved)
+
+    def _check_primary_email(self, db: Session, primary_email: str, exclude_id: int | None = None):
+        if self.person_repository.primary_email_exists(db, primary_email, exclude_id):
+            raise HTTPException(status_code=409, detail="Duplicate primary email")
 
     def _get_person_for_organization(
         self,

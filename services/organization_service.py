@@ -1,4 +1,5 @@
 from fastapi import HTTPException
+from repositories.person_repository import PersonRepository
 from sqlalchemy.orm import Session
 
 from mappers.organization_mapper import OrganizationMapper
@@ -28,6 +29,12 @@ class OrganizationService:
                 detail="Organization code already exists"
             )
 
+        seen = set()
+        for person in request.persons:
+            email = person.emailDetails.primaryEmail.strip().lower()
+            if email in seen or PersonRepository().primary_email_exists(db, email):
+                raise HTTPException(status_code=409, detail="Duplicate primary email")
+            seen.add(email)
         organization = self.mapper.to_entity(request)
         saved = self.repository.save(db, organization)
         return self.mapper.to_response(saved)
