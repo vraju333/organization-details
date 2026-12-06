@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class AddressRequest(BaseModel):
@@ -6,7 +6,7 @@ class AddressRequest(BaseModel):
     line2: str | None = None
     city: str
     state: str
-    postalCode: str
+    postalCode: str = Field(pattern=r"^[0-9]{6}$")
 
 
 class AddressResponse(BaseModel):
