@@ -1,6 +1,6 @@
 from models.email_details import EmailDetails
 from schemas.email_schema import EmailDetailsRequest, EmailDetailsResponse
-
+# ORG-8: Centralized configuration for blocked primary email domains.
 
 def normalize_email(value: str | None) -> str | None:
     return None if value is None else value.strip().lower()
