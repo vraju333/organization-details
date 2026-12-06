@@ -17,7 +17,10 @@ class EmailDetailsRequest(BaseModel):
     @field_validator("primaryEmail")
     @classmethod
     def validate_primary(cls, value: str) -> str:
-        return validate_email(value)
+        validated = validate_email(value)
+        if validated.strip().lower().rsplit("@", 1)[1] in {"blocked.example"}:
+            raise ValueError("Blocked primary email domain")
+        return validated
 
     @field_validator("secondaryEmail", "backupEmail")
     @classmethod
