@@ -17,6 +17,11 @@ class EmailDetailsRequest(BaseModel):
     def validate_primary(cls, value: str) -> str:
         return validate_email(value)
 
+    @field_validator("secondaryEmail")
+    @classmethod
+    def validate_secondary(cls, value: str | None) -> str | None:
+        return None if value is None else validate_email(value)
+
 
 class EmailDetailsResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
