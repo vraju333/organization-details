@@ -32,6 +32,10 @@ class EmailDetailsRequest(BaseModel):
     def validate_secondary(cls, value: str | None) -> str | None:
         return None if value is None else validate_email(value)
 
+    @staticmethod
+    def normalize_email_domain(email: str) -> str:
+        return email.rsplit("@", 1)[-1].strip().lower()
+
 
 class EmailDetailsResponse(BaseModel):
     backupEmail: str | None = None
