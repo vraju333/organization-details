@@ -17,7 +17,7 @@ class EmailDetailsRequest(BaseModel):
     @field_validator("primaryEmail")
     @classmethod
     def validate_primary(cls, value: str) -> str:
-        validated = validate_email(value)
+        validated = validate_email(value.strip())
 
         if (
                 validated.strip().lower().rsplit("@", 1)[1]
