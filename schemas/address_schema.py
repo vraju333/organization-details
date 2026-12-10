@@ -6,7 +6,7 @@ class AddressRequest(BaseModel):
     line2: str | None = None
     city: str
     state: str
-    postalCode: str = Field(pattern=r"^[0-9]{5}$")
+    postalCode: str = Field(pattern=r"^[0-9]{7}$")
 
 
 class AddressResponse(BaseModel):
